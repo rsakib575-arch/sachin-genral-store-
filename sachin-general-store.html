@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sachin General Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron: #FF9933;
+      --deep-green: #1B4332;
+      --cream: #FFF8EF;
+      --warm-white: #FFFDF9;
+      --charcoal: #1A1A1A;
+      --muted: #6B6B6B;
+      --card-bg: #FFFFFF;
+      --border: #F0E6D3;
+    }
+
+    body {
+      font-family: 'Hind', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--deep-green);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--saffron);
+      letter-spacing: 0.5px;
+    }
+    .nav-links a {
+      color: #cce8d8;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--deep-green) 0%, #2D6A4F 60%, #40916C 100%);
+      padding: 80px 32px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: var(--saffron);
+      opacity: 0.08;
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      background: var(--saffron);
+      opacity: 0.06;
+      border-radius: 50%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--saffron);
+      color: var(--deep-green);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--saffron); }
+    .hero p {
+      color: #b7dfc8;
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--saffron);
+      color: var(--deep-green);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(255,153,51,0.4);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,153,51,0.5); }
+
+    /* STATS STRIP */
+    .stats {
+      background: var(--saffron);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      padding: 18px 40px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.3);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--deep-green);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1B4332cc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* SECTION COMMON */
+    section { padding: 64px 32px; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--deep-green);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .section-head { margin-bottom: 40px; }
+
+    /* PRODUCTS */
+    .products { background: var(--cream); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .product-icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .product-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--deep-green);
+    }
+
+    /* WHY US */
+    .why { background: var(--warm-white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+    }
+    .why-card {
+      background: var(--card-bg);
+      border-left: 4px solid var(--saffron);
+      border-radius: 0 12px 12px 0;
+      padding: 24px 20px;
+    }
+    .why-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .why-title { font-weight: 700; font-size: 0.95rem; color: var(--deep-green); margin-bottom: 6px; }
+    .why-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* CONTACT */
+    .contact { background: var(--deep-green); }
+    .contact .section-title { color: #FFFFFF; }
+    .contact .section-label { color: var(--saffron); }
+    .contact .section-sub { color: #b7dfc8; }
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      max-width: 700px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .contact-card-icon { font-size: 1.8rem; }
+    .contact-card-label { font-size: 0.72rem; color: #7ec8a0; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .contact-card-value { font-size: 0.97rem; color: #FFFFFF; font-weight: 600; margin-top: 2px; }
+
+    /* FOOTER */
+    footer {
+      background: #0d2a1e;
+      text-align: center;
+      padding: 20px 32px;
+      color: #5a8a6e;
+      font-size: 0.82rem;
+    }
+    footer span { color: var(--saffron); }
+
+    @media (max-width: 600px) {
+      nav { padding: 12px 16px; }
+      .nav-links { display: none; }
+      section { padding: 48px 16px; }
+      .stat-item { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🛒 Sachin General Store</div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Lachhwar, Bihar</div>
+    <h1>Your Daily Needs,<br/><span>Always Fresh.</span></h1>
+    <p>Sachin General Store — serving the Lachhwar community with quality groceries, household essentials, and daily items at honest prices.</p>
+    <a href="#contact" class="hero-cta">📞 Call Us Now</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Serving</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Daily</div>
+      <div class="stat-label">Fresh Stock</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Fair</div>
+      <div class="stat-label">Pricing</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-head">
+      <div class="section-label">What We Sell</div>
+      <div class="section-title">Everything You Need</div>
+      <p class="section-sub">From morning chai to evening snacks — we stock all your daily essentials under one roof.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card"><div class="product-icon">🌾</div><div class="product-name">Grains & Pulses</div></div>
+      <div class="product-card"><div class="product-icon">🥛</div><div class="product-name">Dairy Items</div></div>
+      <div class="product-card"><div class="product-icon">🧴</div><div class="product-name">Personal Care</div></div>
+      <div class="product-card"><div class="product-icon">🍫</div><div class="product-name">Snacks & Biscuits</div></div>
+      <div class="product-card"><div class="product-icon">🧹</div><div class="product-name">Home Cleaning</div></div>
+      <div class="product-card"><div class="product-icon">🫒</div><div class="product-name">Oils & Spices</div></div>
+      <div class="product-card"><div class="product-icon">🥤</div><div class="product-name">Cold Drinks</div></div>
+      <div class="product-card"><div class="product-icon">🍜</div><div class="product-name">Packaged Foods</div></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="section-head">
+      <div class="section-label">Why Choose Us</div>
+      <div class="section-title">Trusted by Lachhwar</div>
+      <p class="section-sub">We're not just a store — we're your neighbourhood partner for daily life.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <div class="why-title">Quality Guaranteed</div>
+        <div class="why-desc">Every product is hand-picked for freshness and quality you can trust.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <div class="why-title">Honest Prices</div>
+        <div class="why-desc">No hidden markups. We believe in fair pricing for every family.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📍</div>
+        <div class="why-title">Conveniently Located</div>
+        <div class="why-desc">Right on Mandir Road, Lachhwar — easy to reach from anywhere nearby.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">😊</div>
+        <div class="why-title">Friendly Service</div>
+        <div class="why-desc">We know our customers by name. Come in, and feel right at home.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <div class="section-label">Get In Touch</div>
+      <div class="section-title">Visit or Call Us</div>
+      <p class="section-sub">We're open every day. Come visit us or give us a call anytime.</p>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div>
+          <div class="contact-card-label">Phone</div>
+          <div class="contact-card-value">+91 99422 65428</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div>
+          <div class="contact-card-label">Address</div>
+          <div class="contact-card-value">Mandir Road, Lachhwar, Bihar</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🕗</div>
+        <div>
+          <div class="contact-card-label">Hours</div>
+          <div class="contact-card-value">7:00 AM – 9:00 PM Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 <span>Sachin General Store</span> · Mandir Road, Lachhwar, Bihar · Made with ❤️ in Bihar
+  </footer>
+
+</body>
+</html>
